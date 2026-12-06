@@ -1,0 +1,1892 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آزمایشگاه مرکزی دامپزشکی استان گیلان — محاسبه‌گر میانگین و CV%</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#005235',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B6B4A',
+        'light-on-primary-container': '#9CE9BF',
+        'light-secondary': '#AC3400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD6B36',
+        'light-on-secondary-container': '#5D1900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DBE5DC',
+        'light-on-surface-variant': '#3F4943',
+        'light-outline': '#6F7A72',
+        'light-outline-variant': '#BFC9C0',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#8AD6AE',
+        'dark-primary': '#8AD6AE',
+        'dark-on-primary': '#003823',
+        'dark-primary-container': '#1B6B4A',
+        'dark-on-primary-container': '#9CE9BF',
+        'dark-secondary': '#FFB59D',
+        'dark-on-secondary': '#5D1800',
+        'dark-secondary-container': '#B43700',
+        'dark-on-secondary-container': '#FFD8CC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#3F4943',
+        'dark-on-surface-variant': '#BFC9C0',
+        'dark-outline': '#89938B',
+        'dark-outline-variant': '#3F4943',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#1B6B4A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-xl': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html[data-font-scale="sm"] #val-cv { font-size: 28px; line-height: 36px; }
+    html[data-font-scale="sm"] #val-mean,
+    html[data-font-scale="sm"] #val-sd { font-size: 22px; line-height: 30px; }
+    html[data-font-scale="sm"] #numbers-input { font-size: 16px; line-height: 24px; }
+    html[data-font-scale="sm"] #freq-row td { font-size: 13px; line-height: 20px; }
+    html[data-font-scale="sm"] [data-design-text-token="body-sm"],
+    html[data-font-scale="sm"] [data-design-text-token="label-sm"] { font-size: 11px; line-height: 16px; }
+    html[data-font-scale="sm"] [data-design-text-token="label-lg"],
+    html[data-font-scale="sm"] [data-design-text-token="body-md"] { font-size: 13px; line-height: 20px; }
+
+    html[data-font-scale="lg"] #val-cv { font-size: 44px; line-height: 52px; }
+    html[data-font-scale="lg"] #val-mean,
+    html[data-font-scale="lg"] #val-sd { font-size: 34px; line-height: 42px; }
+    html[data-font-scale="lg"] #numbers-input { font-size: 24px; line-height: 34px; }
+    html[data-font-scale="lg"] #freq-row td { font-size: 18px; line-height: 26px; }
+    html[data-font-scale="lg"] [data-design-text-token="body-sm"],
+    html[data-font-scale="lg"] [data-design-text-token="label-sm"] { font-size: 14px; line-height: 20px; }
+    html[data-font-scale="lg"] [data-design-text-token="label-lg"],
+    html[data-font-scale="lg"] [data-design-text-token="body-md"] { font-size: 16px; line-height: 24px; }
+    html[data-font-scale="lg"] [data-design-text-token="title-md"] { font-size: 19px; line-height: 28px; }
+
+    @media print {
+      body > div { display: none !important; }
+      #report-dialog {
+        position: static !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        color: #111111 !important;
+      }
+      #report-dialog footer,
+      #btn-close-report { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] w-full flex flex-col items-center justify-center p-gutter-md lg:p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Desktop Application Window Frame -->
+    <div class="w-full max-w-[1160px] rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden flex flex-col">
+
+      <!-- Windows App Titlebar -->
+      <header class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <img src="data:image/png;base64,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" alt="لوگوی سازمان دامپزشکی" class="w-14 h-14 object-contain rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h1 id="app-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                آزمایشگاه مرکزی دامپزشکی استان گیلان
+              </h1>
+              <span data-design-text-token="label-sm" dir="ltr" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+                Win x86 / x64
+              </span>
+            </div>
+            <p id="app-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              محاسبه آنی میانگین، انحراف معیار و ضریب تغییرات (CV%)
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- Formula Mode Pill -->
+          <span id="header-formula-badge" data-design-text-token="label-sm" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+            نمونه (n - 1)
+          </span>
+
+          <!-- Reset Layout Button (visible in Edit Layout Mode) -->
+          <button id="btn-reset-layout" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-secondary dark:text-dark-secondary border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary dark:focus-visible:outline-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+            <span id="lbl-reset-layout" data-design-text-token="label-lg" class="font-label text-label-lg">بازنشانی چیدمان</span>
+          </button>
+
+          <!-- Edit Layout Mode Toggle -->
+          <button id="btn-edit-layout" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-pressed="false" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard_customize</span>
+            <span id="lbl-edit-layout" data-design-text-token="label-lg" class="font-label text-label-lg">ویرایش چیدمان</span>
+          </button>
+
+          <!-- Lab Report Preview Button -->
+          <button id="btn-open-report" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span id="lbl-report-btn" data-design-text-token="label-lg" class="font-label text-label-lg">گزارش آزمایشگاهی</span>
+          </button>
+
+          <!-- Settings Trigger Button -->
+          <button id="btn-open-settings" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span id="lbl-settings-btn" data-design-text-token="label-lg" class="font-label text-label-lg">تنظیمات</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Two-Column Split Workbench -->
+      <main class="p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Start Column: Batch Number Input -->
+        <section class="lg:col-span-6 flex flex-col">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="lbl-input-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                  ورود اعداد
+                </h2>
+                <p id="lbl-input-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  اعداد را با فاصله، کاما یا خط جدید وارد یا پیست کنید.
+                </p>
+              </div>
+              <span id="badge-count" data-design-text-token="label-sm" dir="ltr" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-label-sm tabular-nums">
+                n = 8
+              </span>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <label for="sample-code-input" id="lbl-sample-code" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface shrink-0">
+                  کد نمونه:
+                </label>
+                <input id="sample-code-input" type="text" placeholder="مثلاً: GL-1405-01" class="w-full rounded px-gutter-md py-gutter-xs bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-body-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <label for="shamsi-date-input" id="lbl-shamsi-date" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface shrink-0">
+                  تاریخ شمسی:
+                </label>
+                <input id="shamsi-date-input" type="text" dir="ltr" placeholder="1405/09/15" class="w-full rounded px-gutter-md py-gutter-xs bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-body-sm text-center focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="numbers-input" class="sr-only" id="lbl-input-sr">ورود اعداد</label>
+              <textarea id="numbers-input" rows="6" dir="ltr" spellcheck="false" placeholder="4, 5, 6, 5, 7, 6..." class="w-full min-h-[180px] rounded p-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-headline-md tabular-nums resize-y focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">4, 5, 6, 5, 7, 6, 5, 4, 8, 6, 5, 7</textarea>
+              <p id="input-status" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                ۸ عدد معتبر شناسایی شد و محاسبه به‌صورت آنی انجام می‌شود.
+              </p>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <input id="excel-file-input" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt" class="hidden">
+                <button id="btn-import-excel" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                  <span id="lbl-import-btn" data-design-text-token="label-lg" class="font-label text-label-lg">ایمپورت اکسل</span>
+                </button>
+
+                <button id="btn-sample" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+                  <span id="lbl-sample-btn" data-design-text-token="label-lg" class="font-label text-label-lg">داده نمونه</span>
+                </button>
+
+                <button id="btn-clear" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-secondary dark:text-dark-secondary border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary dark:focus-visible:outline-dark-secondary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">backspace</span>
+                  <span id="lbl-clear-btn" data-design-text-token="label-lg" class="font-label text-label-lg">پاک کردن</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button id="btn-save-history" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary disabled:opacity-50 disabled:pointer-events-none">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_add</span>
+                  <span id="lbl-save-btn" data-design-text-token="label-lg" class="font-label text-label-lg">ذخیره نتیجه</span>
+                </button>
+
+                <button id="btn-copy" data-component-id="button-with-icon" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary disabled:opacity-50 disabled:pointer-events-none">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+                  <span id="lbl-copy-btn" data-design-text-token="label-lg" class="font-label text-label-lg">کپی نتایج</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+        </section>
+
+        <!-- End Column: Focused Statistical Readouts (CV%, Mean, Standard Deviation) -->
+        <section id="metrics-grid" class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch content-start">
+
+          <!-- Hero Metric: CV% -->
+          <article id="card-cv" data-metric-id="cv" data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="sm:col-span-2 relative p-gutter-lg rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <div class="layout-edit-bar hidden flex items-center justify-between gap-gutter-xs pb-gutter-xs mb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-grab" title="جابه‌جایی">drag_indicator</span>
+                <button type="button" data-move="prev" data-target="cv" aria-label="Move back" class="p-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+                  <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+                </button>
+                <button type="button" data-move="next" data-target="cv" aria-label="Move forward" class="p-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+                  <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+                </button>
+              </div>
+              <button type="button" data-toggle-span="cv" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-label text-label-sm">
+                تمام عرض
+              </button>
+            </div>
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">percent</span>
+                <h2 id="lbl-cv-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                  ضریب تغییرات (CV%)
+                </h2>
+              </div>
+              <span dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-label-sm">
+                (SD / Mean) × 100
+              </span>
+            </header>
+            <div class="py-gutter-xs">
+              <p id="val-cv" dir="ltr" data-design-text-token="mono-xl" class="font-mono text-mono-xl-mobile lg:text-mono-xl text-light-primary dark:text-dark-primary tabular-nums text-start">
+                1.08%
+              </p>
+            </div>
+            <p id="lbl-cv-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              نسبت پراکندگی داده‌ها به میانگین بر حسب درصد؛ هرچه کمتر باشد، ثبات و یکنواختی داده‌ها بیشتر است.
+            </p>
+            <div data-resize-card="cv" class="layout-resize-handle hidden mt-gutter-xs pt-gutter-xs border-t border-dashed border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center cursor-ns-resize text-light-on-surface-variant dark:text-dark-on-surface-variant select-none">
+              <span class="material-symbols-outlined text-[16px]">drag_handle</span>
+            </div>
+          </article>
+
+          <!-- Mean Card -->
+          <article id="card-mean" data-metric-id="mean" data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="sm:col-span-1 relative p-gutter-lg rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <div class="layout-edit-bar hidden flex items-center justify-between gap-gutter-xs pb-gutter-xs mb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-grab" title="جابه‌جایی">drag_indicator</span>
+                <button type="button" data-move="prev" data-target="mean" aria-label="Move back" class="p-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+                  <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+                </button>
+                <button type="button" data-move="next" data-target="mean" aria-label="Move forward" class="p-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+                  <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+                </button>
+              </div>
+              <button type="button" data-toggle-span="mean" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-label text-label-sm">
+                نصف عرض
+              </button>
+            </div>
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 id="lbl-mean-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                میانگین (Mean)
+              </h3>
+              <span dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-label-sm">
+                x̄
+              </span>
+            </header>
+            <p id="val-mean" dir="ltr" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums text-start">
+              24.96
+            </p>
+            <p id="lbl-mean-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              میانگین حسابی مجموع مقادیر معتبر
+            </p>
+            <div data-resize-card="mean" class="layout-resize-handle hidden mt-gutter-xs pt-gutter-xs border-t border-dashed border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center cursor-ns-resize text-light-on-surface-variant dark:text-dark-on-surface-variant select-none">
+              <span class="material-symbols-outlined text-[16px]">drag_handle</span>
+            </div>
+          </article>
+
+          <!-- Standard Deviation Card -->
+          <article id="card-sd" data-metric-id="sd" data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="sm:col-span-1 relative p-gutter-lg rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <div class="layout-edit-bar hidden flex items-center justify-between gap-gutter-xs pb-gutter-xs mb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-grab" title="جابه‌جایی">drag_indicator</span>
+                <button type="button" data-move="prev" data-target="sd" aria-label="Move back" class="p-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+                  <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+                </button>
+                <button type="button" data-move="next" data-target="sd" aria-label="Move forward" class="p-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+                  <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+                </button>
+              </div>
+              <button type="button" data-toggle-span="sd" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary font-label text-label-sm">
+                نصف عرض
+              </button>
+            </div>
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 id="lbl-sd-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                انحراف معیار (SD)
+              </h3>
+              <span id="badge-sd-symbol" dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-label-sm">
+                s (n-1)
+              </span>
+            </header>
+            <p id="val-sd" dir="ltr" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums text-start">
+              0.27
+            </p>
+            <p id="lbl-sd-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              پراکندگی مقادیر اطراف میانگین
+            </p>
+            <div data-resize-card="sd" class="layout-resize-handle hidden mt-gutter-xs pt-gutter-xs border-t border-dashed border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center cursor-ns-resize text-light-on-surface-variant dark:text-dark-on-surface-variant select-none">
+              <span class="material-symbols-outlined text-[16px]">drag_handle</span>
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+
+      <div id="lower-sections" class="flex flex-col">
+      <!-- Horizontal Frequency Table (0 to 12) -->
+      <section id="section-freq" class="px-gutter-lg pb-gutter-lg">
+        <article data-component-id="card-frequency" data-component-type="card" data-component-variant="outlined" class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">bar_chart</span>
+              <h2 id="lbl-freq-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                فراوانی اعداد ۰ تا ۱۲
+              </h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span id="lbl-freq-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                تعداد تکرار هر عدد صحیح از ۰ تا ۱۲ در داده‌های ورودی
+              </span>
+              <button id="btn-copy-freq" data-component-id="button-secondary-compact" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">table_view</span>
+                <span id="lbl-copy-freq" data-design-text-token="label-sm" class="font-label text-label-sm">کپی جدول فراوانی</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="overflow-x-auto rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+            <table id="freq-table" class="w-full border-collapse text-center">
+              <thead>
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+                  <th id="th-freq-value" data-design-text-token="label-sm" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-start border-e border-light-outline-variant dark:border-dark-outline-variant whitespace-nowrap">عدد</th>
+                  <th dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0</th>
+                  <th dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">1</th>
+                  <th dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">2</th>
+                  <th dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">3</th>
+                  <th dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">4</th>
+                  <th dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">5</th>
+                  <th dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">6</th>
+                  <th dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">7</th>
+                  <th dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">8</th>
+                  <th dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">9</th>
+                  <th dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">10</th>
+                  <th dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">11</th>
+                  <th dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">12</th>
+                  <th id="th-freq-total" data-design-text-token="label-sm" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface dark:text-dark-on-surface border-s border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high whitespace-nowrap">تعداد کل</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr id="freq-row">
+                  <th id="th-freq-count" data-design-text-token="label-sm" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-start border-e border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low whitespace-nowrap">فراوانی</th>
+                  <td id="freq-0" dir="ltr" class="px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0</td>
+                  <td id="freq-1" dir="ltr" class="px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0</td>
+                  <td id="freq-2" dir="ltr" class="px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0</td>
+                  <td id="freq-3" dir="ltr" class="px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0</td>
+                  <td id="freq-4" dir="ltr" class="px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0</td>
+                  <td id="freq-5" dir="ltr" class="px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0</td>
+                  <td id="freq-6" dir="ltr" class="px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0</td>
+                  <td id="freq-7" dir="ltr" class="px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0</td>
+                  <td id="freq-8" dir="ltr" class="px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0</td>
+                  <td id="freq-9" dir="ltr" class="px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0</td>
+                  <td id="freq-10" dir="ltr" class="px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0</td>
+                  <td id="freq-11" dir="ltr" class="px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0</td>
+                  <td id="freq-12" dir="ltr" class="px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0</td>
+                  <td id="freq-total" dir="ltr" class="px-gutter-md py-gutter-sm font-mono text-mono-md font-semibold tabular-nums text-light-on-surface dark:text-dark-on-surface border-s border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">12</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- Calculation History & Saved Results Section -->
+      <section id="section-history" class="px-gutter-lg pb-gutter-lg">
+        <article data-component-id="card-history" data-component-type="card" data-component-variant="action" class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">history</span>
+              <h2 id="lbl-history-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                تاریخچه محاسبات و نتایج ذخیره‌شده
+              </h2>
+              <span id="badge-history-count" dir="ltr" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-label-sm tabular-nums">
+                2
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <input id="history-label-input" type="text" placeholder="نام نمونه یا آزمایش (اختیاری)..." class="w-56 rounded px-gutter-md py-gutter-xs bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+              <button id="btn-copy-history" data-component-id="button-secondary-compact" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">table_view</span>
+                <span id="lbl-copy-history" data-design-text-token="label-sm" class="font-label text-label-sm">کپی جدول تاریخچه</span>
+              </button>
+              <button id="btn-clear-history" data-component-id="button-secondary-compact" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-secondary dark:text-dark-secondary border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_sweep</span>
+                <span id="lbl-clear-history" data-design-text-token="label-sm" class="font-label text-label-sm">پاک کردن تاریخچه</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="overflow-x-auto rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+            <table class="w-full text-start border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+                  <th id="th-label" data-design-text-token="label-sm" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-start">عنوان / زمان</th>
+                  <th id="th-n" data-design-text-token="label-sm" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-start">تعداد (n)</th>
+                  <th id="th-mean" data-design-text-token="label-sm" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-start">میانگین</th>
+                  <th id="th-sd" data-design-text-token="label-sm" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-start">انحراف معیار</th>
+                  <th id="th-cv" data-design-text-token="label-sm" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-start">CV%</th>
+                  <th id="th-actions" data-design-text-token="label-sm" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-end">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal Dialog -->
+  <dialog id="settings-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-settings-title" aria-describedby="modal-settings-desc" class="p-gutter-lg rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant max-w-md w-full backdrop:bg-light-on-surface/40 dark:backdrop:bg-dark-surface/70">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="modal-settings-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+          تنظیمات برنامه
+        </h2>
+        <p id="modal-settings-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          زبان رابط کاربری، روش محاسبه انحراف معیار و دقت اعشار را تنظیم کنید.
+        </p>
+      </div>
+      <button id="btn-close-settings" type="button" aria-label="بستن تنظیمات" class="p-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-gutter-md mb-gutter-lg">
+
+      <!-- Language Selector (Persian RTL / English LTR) -->
+      <div class="flex flex-col gap-gutter-xs p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <span id="lbl-set-lang" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          زبان رابط کاربری
+        </span>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <button id="btn-lang-fa" type="button" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg border transition-colors duration-state-change">
+            فارسی (RTL)
+          </button>
+          <button id="btn-lang-en" type="button" class="px-gutter-md py-gutter-sm rounded font-label text-label-lg border transition-colors duration-state-change">
+            English (LTR)
+          </button>
+        </div>
+      </div>
+
+      <!-- Sample vs Population SD Toggle -->
+      <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="lbl-set-sample" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+            انحراف معیار نمونه (n - 1)
+          </span>
+          <span id="lbl-set-sample-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            در صورت غیرفعال شدن، فرمول جامعه آماری (n) استفاده می‌شود.
+          </span>
+        </div>
+        <button id="toggle-sample-sd" type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-state-change">
+          <span id="thumb-sample-sd" class="inline-block h-4 w-4 rounded-full bg-light-on-primary dark:bg-dark-on-primary transition-transform duration-state-change"></span>
+        </button>
+      </label>
+
+      <!-- Decimal Precision -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="lbl-set-precision" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+            تعداد ارقام اعشار
+          </span>
+          <span id="lbl-set-precision-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            دقت نمایش میانگین، انحراف معیار و CV% (۰ تا ۶)
+          </span>
+        </div>
+        <input id="input-precision" type="number" min="0" max="6" value="2" dir="ltr" class="w-20 rounded px-gutter-sm py-gutter-xs bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-md text-center tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+      </label>
+
+      <!-- Dark Mode Toggle -->
+      <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="lbl-set-theme" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+            حالت تاریک (Dark Mode)
+          </span>
+          <span id="lbl-set-theme-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            تغییر ظاهر پنجره به تم روشن یا تاریک
+          </span>
+        </div>
+        <button id="toggle-dark-mode" type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-light-outline-variant dark:bg-dark-outline-variant transition-colors duration-state-change">
+          <span id="thumb-dark-mode" class="inline-block h-4 w-4 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest transition-transform duration-state-change"></span>
+        </button>
+      </label>
+
+      <!-- Font & Number Size Selector (Small / Medium / Large) -->
+      <div class="flex flex-col gap-gutter-xs p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <span id="lbl-set-scale" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          اندازه نوشته‌ها و اعداد
+        </span>
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+          <button id="btn-scale-sm" type="button" class="px-gutter-sm py-gutter-sm rounded font-label text-label-lg border transition-colors duration-state-change">
+            کوچک
+          </button>
+          <button id="btn-scale-md" type="button" class="px-gutter-sm py-gutter-sm rounded font-label text-label-lg border transition-colors duration-state-change">
+            متوسط
+          </button>
+          <button id="btn-scale-lg" type="button" class="px-gutter-sm py-gutter-sm rounded font-label text-label-lg border transition-colors duration-state-change">
+            بزرگ
+          </button>
+        </div>
+      </div>
+
+      <!-- Visible Metric Cards (On/Off Toggles) -->
+      <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <span id="lbl-set-visible-cards" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          نمایش کادرهای آماری
+        </span>
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+            <span id="lbl-set-show-cv" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">ضریب تغییرات (CV%)</span>
+            <button id="toggle-show-cv" type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-state-change">
+              <span id="thumb-show-cv" class="inline-block h-4 w-4 rounded-full bg-light-on-primary dark:bg-dark-on-primary transition-transform duration-state-change"></span>
+            </button>
+          </label>
+          <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+            <span id="lbl-set-show-mean" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">میانگین (Mean)</span>
+            <button id="toggle-show-mean" type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-state-change">
+              <span id="thumb-show-mean" class="inline-block h-4 w-4 rounded-full bg-light-on-primary dark:bg-dark-on-primary transition-transform duration-state-change"></span>
+            </button>
+          </label>
+          <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+            <span id="lbl-set-show-sd" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">انحراف معیار (SD)</span>
+            <button id="toggle-show-sd" type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-state-change">
+              <span id="thumb-show-sd" class="inline-block h-4 w-4 rounded-full bg-light-on-primary dark:bg-dark-on-primary transition-transform duration-state-change"></span>
+            </button>
+          </label>
+          <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+            <span id="lbl-set-show-freq" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">جدول فراوانی (۰ تا ۱۲)</span>
+            <button id="toggle-show-freq" type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-state-change">
+              <span id="thumb-show-freq" class="inline-block h-4 w-4 rounded-full bg-light-on-primary dark:bg-dark-on-primary transition-transform duration-state-change"></span>
+            </button>
+          </label>
+        </div>
+      </div>
+
+      <!-- Frequency Table Layout Position -->
+      <div class="flex flex-col gap-gutter-xs p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <span id="lbl-set-freq-pos" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+          چیدمان جدول فراوانی
+        </span>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <button id="btn-freq-top" type="button" class="px-gutter-sm py-gutter-sm rounded font-label text-label-lg border transition-colors duration-state-change">
+            بالای تاریخچه
+          </button>
+          <button id="btn-freq-bottom" type="button" class="px-gutter-sm py-gutter-sm rounded font-label text-label-lg border transition-colors duration-state-change">
+            پایین تاریخچه
+          </button>
+        </div>
+      </div>
+
+      <!-- Developer / Author Credit -->
+      <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <span id="lbl-set-author" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          طراح و توسعه‌دهنده
+        </span>
+        <span dir="ltr" data-design-text-token="body-md" class="font-mono text-body-md font-semibold text-light-primary dark:text-dark-primary">
+          Farshid Haghani
+        </span>
+      </div>
+
+    </div>
+
+    <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <button id="btn-done-settings" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change">
+        <span id="lbl-done-btn" data-design-text-token="label-lg" class="font-label text-label-lg">تایید</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Laboratory Report Preview Modal -->
+  <dialog id="report-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-report-title" class="p-gutter-lg rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant max-w-3xl w-full backdrop:bg-light-on-surface/40 dark:backdrop:bg-dark-surface/70">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md mb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <img src="data:image/png;base64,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" alt="لوگوی سازمان دامپزشکی" class="w-12 h-12 object-contain rounded bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="modal-report-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+            گزارش آزمایشگاهی — آزمایشگاه مرکزی دامپزشکی استان گیلان
+          </h2>
+          <p id="report-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            آماده کپی در ورد و اکسل
+          </p>
+        </div>
+      </div>
+      <button id="btn-close-report" type="button" aria-label="بستن گزارش" class="p-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="report-preview-body" class="flex flex-col gap-gutter-md mb-gutter-lg">
+      <!-- Populated dynamically by renderLabReport() -->
+    </div>
+
+    <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <span id="report-copy-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        با کلیک روی دکمه کپی، جداول و نتایج با قالب‌بندی استاندارد آماده چسباندن در Word یا Excel هستند.
+      </span>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="btn-copy-report" data-component-id="button-with-icon" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+          <span id="lbl-copy-report" data-design-text-token="label-lg" class="font-label text-label-lg">کپی گزارش برای ورد و اکسل</span>
+        </button>
+        <button id="btn-done-report" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span id="lbl-done-report" data-design-text-token="label-lg" class="font-label text-label-lg">بستن</span>
+        </button>
+      </div>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const i18n = {
+        fa: {
+          dir: 'rtl',
+          appTitle: 'آزمایشگاه مرکزی دامپزشکی استان گیلان',
+          appSubtitle: 'محاسبه آنی میانگین، انحراف معیار و ضریب تغییرات (CV%)',
+          reportBtn: 'گزارش آزمایشگاهی',
+          modalReportTitle: 'گزارش آزمایشگاهی — آزمایشگاه مرکزی دامپزشکی استان گیلان',
+          reportCopyHint: 'با کلیک روی دکمه کپی، جداول و نتایج با قالب‌بندی استاندارد آماده چسباندن در Word یا Excel هستند.',
+          copyReportBtn: 'کپی گزارش برای ورد و اکسل',
+          doneReportBtn: 'بستن',
+          settingsBtn: 'تنظیمات',
+          editLayoutBtn: 'ویرایش چیدمان',
+          doneLayoutBtn: 'پایان ویرایش',
+          resetLayoutBtn: 'بازنشانی چیدمان',
+          fullWidth: 'تمام عرض',
+          halfWidth: 'نصف عرض',
+          inputTitle: 'ورود اعداد',
+          inputHint: 'اعداد را با فاصله، کاما یا خط جدید وارد یا پیست کنید.',
+          sampleCodeLabel: 'کد نمونه:',
+          sampleCodePlaceholder: 'مثلاً: GL-1405-01',
+          dateLabel: 'تاریخ شمسی:',
+          importBtn: 'ایمپورت اکسل',
+          sampleBtn: 'داده نمونه',
+          clearBtn: 'پاک کردن',
+          saveBtn: 'ذخیره نتیجه',
+          savedBtn: 'ذخیره شد!',
+          copyBtn: 'کپی نتایج',
+          copiedBtn: 'کپی شد!',
+          cvTitle: 'ضریب تغییرات (CV%)',
+          cvDesc: 'نسبت پراکندگی داده‌ها به میانگین بر حسب درصد؛ هرچه کمتر باشد، ثبات و یکنواختی داده‌ها بیشتر است.',
+          meanTitle: 'میانگین (Mean)',
+          meanDesc: 'میانگین حسابی مجموع مقادیر معتبر',
+          sdTitle: 'انحراف معیار (SD)',
+          sdDesc: 'پراکندگی مقادیر اطراف میانگین',
+          formulaSample: 'نمونه (n - 1)',
+          formulaPop: 'جامعه (n)',
+          freqTitle: 'فراوانی اعداد ۰ تا ۱۲',
+          freqSubtitle: 'تعداد تکرار هر عدد صحیح از ۰ تا ۱۲ در داده‌های ورودی',
+          freqValue: 'عدد',
+          freqCount: 'فراوانی',
+          freqTotal: 'تعداد کل',
+          copyFreqBtn: 'کپی جدول فراوانی',
+          historyTitle: 'تاریخچه محاسبات و نتایج ذخیره‌شده',
+          historyPlaceholder: 'نام نمونه یا آزمایش (اختیاری)...',
+          copyHistoryBtn: 'کپی جدول تاریخچه',
+          clearHistoryBtn: 'پاک کردن تاریخچه',
+          thLabel: 'عنوان / زمان',
+          thN: 'تعداد (n)',
+          thMean: 'میانگین',
+          thSd: 'انحراف معیار',
+          thCv: 'CV%',
+          thActions: 'عملیات',
+          loadAction: 'بارگذاری',
+          deleteAction: 'حذف',
+          historyEmpty: 'هنوز نتیجه‌ای در تاریخچه ذخیره نشده است.',
+          modalTitle: 'تنظیمات برنامه',
+          modalDesc: 'زبان رابط کاربری، روش محاسبه انحراف معیار و دقت اعشار را تنظیم کنید.',
+          setLang: 'زبان رابط کاربری',
+          setSample: 'انحراف معیار نمونه (n - 1)',
+          setSampleDesc: 'در صورت غیرفعال شدن، فرمول جامعه آماری (n) استفاده می‌شود.',
+          setPrecision: 'تعداد ارقام اعشار',
+          setPrecisionDesc: 'دقت نمایش میانگین، انحراف معیار و CV% (۰ تا ۶)',
+          setTheme: 'حالت تاریک (Dark Mode)',
+          setThemeDesc: 'تغییر ظاهر پنجره به تم روشن یا تاریک',
+          setScale: 'اندازه نوشته‌ها و اعداد',
+          scaleSm: 'کوچک',
+          scaleMd: 'متوسط',
+          scaleLg: 'بزرگ',
+          setVisibleCards: 'نمایش کادرهای آماری',
+          setFreqPos: 'چیدمان جدول فراوانی',
+          freqPosTop: 'بالای تاریخچه',
+          freqPosBottom: 'پایین تاریخچه',
+          setAuthor: 'طراح و توسعه‌دهنده',
+          doneBtn: 'تایید',
+          statusEmpty: 'برای شروع، حداقل دو عدد وارد کنید یا فایل اکسل ایمپورت نمایید.',
+          statusOne: '۱ عدد وارد شده است. برای محاسبه انحراف معیار نمونه و CV% به حداقل ۲ عدد نیاز است.',
+          statusMeanZero: 'میانگین برابر صفر است؛ بنابراین CV% تعریف نشده است.',
+          statusValid: (n) => `${n} عدد معتبر شناسایی شد و محاسبه به‌صورت آنی انجام می‌شود.`,
+          statusImported: (file, n) => `فایل «${file}» با ${n} عدد معتبر بارگذاری شد.`,
+          statusImportErr: 'امکان خواندن اعداد از این فایل وجود نداشت.'
+        },
+        en: {
+          dir: 'ltr',
+          appTitle: 'Gilan Central Veterinary Laboratory',
+          appSubtitle: 'Instant Mean, Standard Deviation & Coefficient of Variation (CV%)',
+          reportBtn: 'Lab Report',
+          modalReportTitle: 'Laboratory Report — Gilan Central Veterinary Laboratory',
+          reportCopyHint: 'Click copy to place formatted tables and summary results onto your clipboard for Word or Excel.',
+          copyReportBtn: 'Copy Report for Word & Excel',
+          doneReportBtn: 'Close',
+          settingsBtn: 'Settings',
+          editLayoutBtn: 'Edit Layout',
+          doneLayoutBtn: 'Done Editing',
+          resetLayoutBtn: 'Reset Layout',
+          fullWidth: 'Full Width',
+          halfWidth: 'Half Width',
+          inputTitle: 'Data Input',
+          inputHint: 'Type or paste numbers separated by spaces, commas, or new lines.',
+          sampleCodeLabel: 'Sample Code:',
+          sampleCodePlaceholder: 'e.g., GL-1405-01',
+          dateLabel: 'Persian Date:',
+          importBtn: 'Import Excel',
+          sampleBtn: 'Load Sample',
+          clearBtn: 'Clear',
+          saveBtn: 'Save Result',
+          savedBtn: 'Saved!',
+          copyBtn: 'Copy Results',
+          copiedBtn: 'Copied!',
+          cvTitle: 'Coefficient of Variation (CV%)',
+          cvDesc: 'Relative dispersion around the mean as a percentage; lower values indicate higher consistency.',
+          meanTitle: 'Mean (Average)',
+          meanDesc: 'Arithmetic mean of all valid numeric entries',
+          sdTitle: 'Standard Deviation (SD)',
+          sdDesc: 'Dispersion of values around the mean',
+          formulaSample: 'Sample (n - 1)',
+          formulaPop: 'Population (n)',
+          freqTitle: 'Frequency Distribution (0–12)',
+          freqSubtitle: 'Count of each integer from 0 to 12 in the input dataset',
+          freqValue: 'Value',
+          freqCount: 'Freq',
+          freqTotal: 'Total',
+          copyFreqBtn: 'Copy Frequency Table',
+          historyTitle: 'Calculation History & Saved Results',
+          historyPlaceholder: 'Sample or test label (optional)...',
+          copyHistoryBtn: 'Copy History Table',
+          clearHistoryBtn: 'Clear History',
+          thLabel: 'Label / Time',
+          thN: 'Count (n)',
+          thMean: 'Mean',
+          thSd: 'SD',
+          thCv: 'CV%',
+          thActions: 'Actions',
+          loadAction: 'Load',
+          deleteAction: 'Delete',
+          historyEmpty: 'No saved calculations in history yet.',
+          modalTitle: 'Application Settings',
+          modalDesc: 'Configure interface language, standard deviation formula, and decimal precision.',
+          setLang: 'Interface Language',
+          setSample: 'Sample Standard Deviation (n - 1)',
+          setSampleDesc: 'When off, uses Population formula (n) instead.',
+          setPrecision: 'Decimal Precision',
+          setPrecisionDesc: 'Digits after decimal point for Mean, SD & CV% (0–6)',
+          setTheme: 'Dark Mode',
+          setThemeDesc: 'Switch application window between light and dark themes',
+          setScale: 'Text & Number Size',
+          scaleSm: 'Small',
+          scaleMd: 'Medium',
+          scaleLg: 'Large',
+          setVisibleCards: 'Visible Metric Cards',
+          setFreqPos: 'Frequency Table Position',
+          freqPosTop: 'Above History',
+          freqPosBottom: 'Below History',
+          setAuthor: 'Designer & Developer',
+          doneBtn: 'Done',
+          statusEmpty: 'Enter numbers above or import an Excel/CSV file.',
+          statusOne: '1 number entered. At least 2 numbers are needed for Sample SD and CV%.',
+          statusMeanZero: 'Mean is zero; CV% is undefined.',
+          statusValid: (n) => `${n} valid numbers parsed and calculated in real time.`,
+          statusImported: (file, n) => `Imported "${file}" with ${n} valid numbers.`,
+          statusImportErr: 'Could not extract valid numbers from the selected file.'
+        }
+      };
+
+      const defaultHistory = [
+        {
+          id: 'h1',
+          label: 'تست الایزا — سرم طیور (نمونه ۱)',
+          time: '۱۴:۲۰',
+          n: 8,
+          mean: '24.96',
+          sd: '0.27',
+          cv: '1.07%',
+          raw: '24.8, 25.1, 24.6, 25.4, 24.9, 25.2, 24.7, 25.0'
+        },
+        {
+          id: 'h2',
+          label: 'سنجش هموگلوبین — کنترل کیفی',
+          time: '۱۲:۰۵',
+          n: 6,
+          mean: '13.45',
+          sd: '0.31',
+          cv: '2.30%',
+          raw: '13.2, 13.8, 13.1, 13.6, 13.7, 13.3'
+        }
+      ];
+
+      const defaultLayout = {
+        order: ['cv', 'mean', 'sd'],
+        spans: { cv: 2, mean: 1, sd: 1 },
+        heights: { cv: null, mean: null, sd: null }
+      };
+
+      const state = {
+        lang: 'fa',
+        isSample: true,
+        precision: 2,
+        darkMode: false,
+        fontScale: 'md',
+        visibleCards: { cv: true, mean: true, sd: true, freq: true },
+        freqPosition: 'top',
+        history: defaultHistory,
+        layout: JSON.parse(JSON.stringify(defaultLayout))
+      };
+
+      try {
+        const saved = localStorage.getItem('statcalc_prefs');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.lang === 'fa' || parsed.lang === 'en') state.lang = parsed.lang;
+          if (typeof parsed.isSample === 'boolean') state.isSample = parsed.isSample;
+          if (typeof parsed.precision === 'number') state.precision = Math.min(6, Math.max(0, parsed.precision));
+          if (typeof parsed.darkMode === 'boolean') state.darkMode = parsed.darkMode;
+          if (parsed.fontScale === 'sm' || parsed.fontScale === 'md' || parsed.fontScale === 'lg') state.fontScale = parsed.fontScale;
+          if (parsed.visibleCards && typeof parsed.visibleCards === 'object') {
+            state.visibleCards = {
+              cv: parsed.visibleCards.cv !== false,
+              mean: parsed.visibleCards.mean !== false,
+              sd: parsed.visibleCards.sd !== false,
+              freq: parsed.visibleCards.freq !== false
+            };
+          }
+          if (parsed.freqPosition === 'top' || parsed.freqPosition === 'bottom') {
+            state.freqPosition = parsed.freqPosition;
+          }
+          if (Array.isArray(parsed.history)) state.history = parsed.history;
+          if (parsed.layout && Array.isArray(parsed.layout.order) && parsed.layout.order.length === 3) {
+            state.layout = parsed.layout;
+          }
+        }
+      } catch (e) {}
+
+      function savePrefs() {
+        try {
+          localStorage.setItem('statcalc_prefs', JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      const el = (id) => document.getElementById(id);
+
+      function normalizeDigits(str) {
+        const persian = '۰۱۲۳۴۵۶۷۸۹';
+        const arabic = '٠١٢٣٤٥٦٧٨٩';
+        return str
+          .replace(/[۰-۹]/g, (d) => persian.indexOf(d))
+          .replace(/[٠-٩]/g, (d) => arabic.indexOf(d))
+          .replace(/،/g, ',')
+          .replace(/٫/g, '.');
+      }
+
+      function parseNumbers(raw) {
+        const clean = normalizeDigits(raw);
+        const tokens = clean.split(/[\s,;|\t\n]+/).filter(Boolean);
+        const nums = [];
+        for (const t of tokens) {
+          const v = Number(t);
+          if (Number.isFinite(v)) nums.push(v);
+        }
+        return nums;
+      }
+
+      function updateSwitchUI(btn, thumb, checked) {
+        btn.setAttribute('aria-checked', String(checked));
+        const isRtl = document.documentElement.dir === 'rtl';
+        if (checked) {
+          btn.classList.remove('bg-light-outline-variant', 'dark:bg-dark-outline-variant');
+          btn.classList.add('bg-light-primary', 'dark:bg-dark-primary');
+          thumb.style.transform = isRtl ? 'translateX(-22px)' : 'translateX(22px)';
+        } else {
+          btn.classList.remove('bg-light-primary', 'dark:bg-dark-primary');
+          btn.classList.add('bg-light-outline-variant', 'dark:bg-dark-outline-variant');
+          thumb.style.transform = isRtl ? 'translateX(-4px)' : 'translateX(4px)';
+        }
+      }
+
+      function renderHistory() {
+        const t = i18n[state.lang];
+        const tbody = el('history-tbody');
+        el('badge-history-count').textContent = String(state.history.length);
+        if (!state.history.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="px-gutter-md py-gutter-lg text-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${t.historyEmpty}</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = state.history.map((item) => `
+          <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+            <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+              <div class="flex flex-col">
+                <span>${item.label}</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${item.time}</span>
+              </div>
+            </td>
+            <td dir="ltr" class="px-gutter-md py-gutter-sm font-mono text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">${item.n}</td>
+            <td dir="ltr" class="px-gutter-md py-gutter-sm font-mono text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">${item.mean}</td>
+            <td dir="ltr" class="px-gutter-md py-gutter-sm font-mono text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">${item.sd}</td>
+            <td dir="ltr" class="px-gutter-md py-gutter-sm font-mono text-body-sm font-semibold text-light-primary dark:text-dark-primary tabular-nums">${item.cv}</td>
+            <td class="px-gutter-md py-gutter-sm text-end">
+              <div class="inline-flex items-center gap-gutter-xs">
+                <button type="button" data-load-id="${item.id}" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-primary dark:text-dark-primary font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container">${t.loadAction}</button>
+                <button type="button" data-del-id="${item.id}" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-secondary dark:text-dark-secondary font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container">${t.deleteAction}</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function applyLanguage() {
+        const t = i18n[state.lang];
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = t.dir;
+
+        el('app-title').textContent = t.appTitle;
+        el('app-subtitle').textContent = t.appSubtitle;
+        el('lbl-report-btn').textContent = t.reportBtn;
+        el('modal-report-title').textContent = t.modalReportTitle;
+        el('report-copy-hint').textContent = t.reportCopyHint;
+        el('lbl-copy-report').textContent = t.copyReportBtn;
+        el('lbl-done-report').textContent = t.doneReportBtn;
+        el('lbl-settings-btn').textContent = t.settingsBtn;
+        el('lbl-input-title').textContent = t.inputTitle;
+        el('lbl-input-sr').textContent = t.inputTitle;
+        el('lbl-input-hint').textContent = t.inputHint;
+        el('lbl-sample-code').textContent = t.sampleCodeLabel;
+        el('sample-code-input').placeholder = t.sampleCodePlaceholder;
+        el('lbl-shamsi-date').textContent = t.dateLabel;
+        el('lbl-import-btn').textContent = t.importBtn;
+        el('lbl-sample-btn').textContent = t.sampleBtn;
+        el('lbl-clear-btn').textContent = t.clearBtn;
+        el('lbl-save-btn').textContent = t.saveBtn;
+        el('lbl-copy-btn').textContent = t.copyBtn;
+        el('lbl-cv-title').textContent = t.cvTitle;
+        el('lbl-cv-desc').textContent = t.cvDesc;
+        el('lbl-mean-title').textContent = t.meanTitle;
+        el('lbl-mean-desc').textContent = t.meanDesc;
+        el('lbl-sd-title').textContent = t.sdTitle;
+        el('lbl-sd-desc').textContent = t.sdDesc;
+        el('lbl-freq-title').textContent = t.freqTitle;
+        el('lbl-freq-subtitle').textContent = t.freqSubtitle;
+        el('th-freq-value').textContent = t.freqValue;
+        el('th-freq-count').textContent = t.freqCount;
+        el('th-freq-total').textContent = t.freqTotal;
+        el('lbl-copy-freq').textContent = t.copyFreqBtn;
+        el('lbl-history-title').textContent = t.historyTitle;
+        el('history-label-input').placeholder = t.historyPlaceholder;
+        el('lbl-copy-history').textContent = t.copyHistoryBtn;
+        el('lbl-clear-history').textContent = t.clearHistoryBtn;
+        el('th-label').textContent = t.thLabel;
+        el('th-n').textContent = t.thN;
+        el('th-mean').textContent = t.thMean;
+        el('th-sd').textContent = t.thSd;
+        el('th-cv').textContent = t.thCv;
+        el('th-actions').textContent = t.thActions;
+        el('modal-settings-title').textContent = t.modalTitle;
+        el('modal-settings-desc').textContent = t.modalDesc;
+        el('lbl-set-lang').textContent = t.setLang;
+        el('lbl-set-sample').textContent = t.setSample;
+        el('lbl-set-sample-desc').textContent = t.setSampleDesc;
+        el('lbl-set-precision').textContent = t.setPrecision;
+        el('lbl-set-precision-desc').textContent = t.setPrecisionDesc;
+        el('lbl-set-theme').textContent = t.setTheme;
+        el('lbl-set-theme-desc').textContent = t.setThemeDesc;
+        el('lbl-set-scale').textContent = t.setScale;
+        el('btn-scale-sm').textContent = t.scaleSm;
+        el('btn-scale-md').textContent = t.scaleMd;
+        el('btn-scale-lg').textContent = t.scaleLg;
+        el('lbl-set-visible-cards').textContent = t.setVisibleCards;
+        el('lbl-set-show-cv').textContent = t.cvTitle;
+        el('lbl-set-show-mean').textContent = t.meanTitle;
+        el('lbl-set-show-sd').textContent = t.sdTitle;
+        el('lbl-set-show-freq').textContent = t.freqTitle;
+        el('lbl-set-freq-pos').textContent = t.setFreqPos;
+        el('btn-freq-top').textContent = t.freqPosTop;
+        el('btn-freq-bottom').textContent = t.freqPosBottom;
+        el('lbl-set-author').textContent = t.setAuthor;
+        el('lbl-done-btn').textContent = t.doneBtn;
+
+        const faBtn = el('btn-lang-fa');
+        const enBtn = el('btn-lang-en');
+        const activeCls = ['bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary', 'border-light-primary', 'dark:border-dark-primary'];
+        const idleCls = ['bg-light-surface-container-lowest', 'dark:bg-dark-surface-container-lowest', 'text-light-on-surface', 'dark:text-dark-on-surface', 'border-light-outline-variant', 'dark:border-dark-outline-variant'];
+
+        if (state.lang === 'fa') {
+          faBtn.classList.add(...activeCls);
+          faBtn.classList.remove(...idleCls);
+          enBtn.classList.add(...idleCls);
+          enBtn.classList.remove(...activeCls);
+        } else {
+          enBtn.classList.add(...activeCls);
+          enBtn.classList.remove(...idleCls);
+          faBtn.classList.add(...idleCls);
+          faBtn.classList.remove(...activeCls);
+        }
+
+        updateSwitchUI(el('toggle-sample-sd'), el('thumb-sample-sd'), state.isSample);
+        updateSwitchUI(el('toggle-dark-mode'), el('thumb-dark-mode'), state.darkMode);
+        renderHistory();
+        recalculate();
+      }
+
+      function applyTheme() {
+        if (state.darkMode) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+        updateSwitchUI(el('toggle-dark-mode'), el('thumb-dark-mode'), state.darkMode);
+      }
+
+      function updateFrequencyTable(nums) {
+        const counts = new Array(13).fill(0);
+        for (const v of nums) {
+          if (Number.isInteger(v) && v >= 0 && v <= 12) {
+            counts[v] += 1;
+          }
+        }
+        for (let i = 0; i <= 12; i++) {
+          const cell = el(`freq-${i}`);
+          if (!cell) continue;
+          cell.textContent = String(counts[i]);
+          if (counts[i] > 0) {
+            cell.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+            cell.classList.add('text-light-primary', 'dark:text-dark-primary', 'font-semibold');
+          } else {
+            cell.classList.remove('text-light-primary', 'dark:text-dark-primary', 'font-semibold');
+            cell.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          }
+        }
+        el('freq-total').textContent = String(nums.length);
+      }
+
+      function recalculate() {
+        const t = i18n[state.lang];
+        const nums = parseNumbers(el('numbers-input').value);
+        const n = nums.length;
+        const p = state.precision;
+
+        updateFrequencyTable(nums);
+        el('badge-count').textContent = `n = ${n}`;
+        el('header-formula-badge').textContent = state.isSample ? t.formulaSample : t.formulaPop;
+        el('badge-sd-symbol').textContent = state.isSample ? 's (n-1)' : 'σ (n)';
+
+        if (n === 0) {
+          el('val-mean').textContent = '—';
+          el('val-sd').textContent = '—';
+          el('val-cv').textContent = '—';
+          el('input-status').textContent = t.statusEmpty;
+          el('btn-copy').disabled = true;
+          el('btn-save-history').disabled = true;
+          return;
+        }
+
+        const sum = nums.reduce((acc, v) => acc + v, 0);
+        const mean = sum / n;
+        el('val-mean').textContent = mean.toFixed(p);
+        el('btn-copy').disabled = false;
+        el('btn-save-history').disabled = false;
+
+        if (state.isSample && n < 2) {
+          el('val-sd').textContent = '—';
+          el('val-cv').textContent = '—';
+          el('input-status').textContent = t.statusOne;
+          return;
+        }
+
+        const sqDiff = nums.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0);
+        const denom = state.isSample ? (n - 1) : n;
+        const sd = Math.sqrt(sqDiff / denom);
+        el('val-sd').textContent = sd.toFixed(p);
+
+        if (mean === 0) {
+          el('val-cv').textContent = '—';
+          el('input-status').textContent = t.statusMeanZero;
+        } else {
+          const cv = (sd / Math.abs(mean)) * 100;
+          el('val-cv').textContent = `${cv.toFixed(p)}%`;
+          el('input-status').textContent = t.statusValid(n);
+        }
+      }
+
+      el('numbers-input').addEventListener('input', recalculate);
+
+      el('btn-import-excel').addEventListener('click', () => {
+        el('excel-file-input').click();
+      });
+
+      el('excel-file-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const t = i18n[state.lang];
+        const ext = file.name.split('.').pop().toLowerCase();
+
+        const applyExtracted = (nums) => {
+          if (!nums.length) {
+            el('input-status').textContent = t.statusImportErr;
+            return;
+          }
+          el('numbers-input').value = nums.join(', ');
+          recalculate();
+          el('input-status').textContent = t.statusImported(file.name, nums.length);
+        };
+
+        if ((ext === 'xlsx' || ext === 'xls') && typeof XLSX !== 'undefined') {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+              const sheet = wb.Sheets[wb.SheetNames[0]];
+              const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+              const nums = [];
+              for (const row of rows) {
+                if (!Array.isArray(row)) continue;
+                for (const cell of row) {
+                  if (typeof cell === 'number' && Number.isFinite(cell)) {
+                    nums.push(cell);
+                  } else if (typeof cell === 'string') {
+                    const parsed = parseNumbers(cell);
+                    nums.push(...parsed);
+                  }
+                }
+              }
+              applyExtracted(nums);
+            } catch (err) {
+              el('input-status').textContent = t.statusImportErr;
+            }
+          };
+          reader.readAsArrayBuffer(file);
+        } else {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const nums = parseNumbers(String(ev.target.result || ''));
+            applyExtracted(nums);
+          };
+          reader.readAsText(file);
+        }
+        e.target.value = '';
+      });
+
+      el('btn-sample').addEventListener('click', () => {
+        el('numbers-input').value = '4, 5, 6, 5, 7, 6, 5, 4, 8, 6, 5, 7';
+        recalculate();
+      });
+
+      el('btn-clear').addEventListener('click', () => {
+        el('numbers-input').value = '';
+        el('numbers-input').focus();
+        recalculate();
+      });
+
+      el('btn-save-history').addEventListener('click', () => {
+        const nums = parseNumbers(el('numbers-input').value);
+        if (!nums.length) return;
+        const t = i18n[state.lang];
+        const sampleCode = el('sample-code-input').value.trim();
+        const customLabel = el('history-label-input').value.trim();
+        const combinedLabel = [sampleCode, customLabel].filter(Boolean).join(' — ');
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString(state.lang === 'fa' ? 'fa-IR' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+        const shamsiDate = el('shamsi-date-input').value.trim();
+        const entry = {
+          id: 'h_' + Date.now(),
+          label: combinedLabel || (state.lang === 'fa' ? `محاسبه #${state.history.length + 1}` : `Batch #${state.history.length + 1}`),
+          time: shamsiDate ? `${shamsiDate} — ${timeStr}` : timeStr,
+          n: nums.length,
+          mean: el('val-mean').textContent,
+          sd: el('val-sd').textContent,
+          cv: el('val-cv').textContent,
+          raw: el('numbers-input').value.trim()
+        };
+        state.history.unshift(entry);
+        el('history-label-input').value = '';
+        savePrefs();
+        renderHistory();
+        const lbl = el('lbl-save-btn');
+        lbl.textContent = t.savedBtn;
+        setTimeout(() => {
+          lbl.textContent = i18n[state.lang].saveBtn;
+        }, 1400);
+      });
+
+      el('history-tbody').addEventListener('click', (e) => {
+        const loadId = e.target.getAttribute('data-load-id');
+        const delId = e.target.getAttribute('data-del-id');
+        if (loadId) {
+          const item = state.history.find((h) => h.id === loadId);
+          if (item) {
+            el('numbers-input').value = item.raw;
+            recalculate();
+          }
+        } else if (delId) {
+          state.history = state.history.filter((h) => h.id !== delId);
+          savePrefs();
+          renderHistory();
+        }
+      });
+
+      el('btn-copy-freq').addEventListener('click', () => {
+        const t = i18n[state.lang];
+        const headers = [t.freqValue, ...Array.from({ length: 13 }, (_, i) => String(i)), t.freqTotal];
+        const counts = [t.freqCount, ...Array.from({ length: 13 }, (_, i) => el(`freq-${i}`).textContent), el('freq-total').textContent];
+        const tsv = [headers.join('\t'), counts.join('\t')].join('\n');
+
+        let copiedViaSelection = false;
+        try {
+          const tempDiv = document.createElement('div');
+          tempDiv.style.position = 'fixed';
+          tempDiv.style.left = '-9999px';
+          tempDiv.style.top = '0';
+          const tbl = document.createElement('table');
+          tbl.setAttribute('border', '1');
+          tbl.style.borderCollapse = 'collapse';
+          tbl.style.direction = document.documentElement.dir || 'rtl';
+          const thead = document.createElement('tr');
+          headers.forEach((h) => {
+            const th = document.createElement('th');
+            th.textContent = h;
+            th.style.padding = '4px 8px';
+            th.style.border = '1px solid #888';
+            th.style.backgroundColor = '#efeeeb';
+            thead.appendChild(th);
+          });
+          const tbody = document.createElement('tr');
+          counts.forEach((c) => {
+            const td = document.createElement('td');
+            td.textContent = c;
+            td.style.padding = '4px 8px';
+            td.style.border = '1px solid #888';
+            td.style.textAlign = 'center';
+            tbody.appendChild(td);
+          });
+          tbl.appendChild(thead);
+          tbl.appendChild(tbody);
+          tempDiv.appendChild(tbl);
+          document.body.appendChild(tempDiv);
+
+          const range = document.createRange();
+          range.selectNodeContents(tbl);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          copiedViaSelection = document.execCommand('copy');
+          sel.removeAllRanges();
+          document.body.removeChild(tempDiv);
+        } catch (err) {}
+
+        if (!copiedViaSelection && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(tsv).catch(() => {});
+        }
+
+        const lbl = el('lbl-copy-freq');
+        lbl.textContent = t.copiedBtn;
+        setTimeout(() => {
+          lbl.textContent = i18n[state.lang].copyFreqBtn;
+        }, 1400);
+      });
+
+      el('btn-copy-history').addEventListener('click', () => {
+        if (!state.history.length) return;
+        const t = i18n[state.lang];
+        const headers = [t.thLabel, t.thN, t.thMean, t.thSd, t.thCv];
+        const lines = [
+          headers.join('\t'),
+          ...state.history.map((h) => `${h.label} (${h.time})\t${h.n}\t${h.mean}\t${h.sd}\t${h.cv}`)
+        ];
+        let copiedViaSelection = false;
+        try {
+          const tempDiv = document.createElement('div');
+          tempDiv.style.position = 'fixed';
+          tempDiv.style.left = '-9999px';
+          const tbl = document.createElement('table');
+          tbl.setAttribute('border', '1');
+          tbl.style.borderCollapse = 'collapse';
+          tbl.style.direction = document.documentElement.dir || 'rtl';
+          const trH = document.createElement('tr');
+          headers.forEach((hd) => {
+            const th = document.createElement('th');
+            th.textContent = hd;
+            th.style.padding = '4px 8px';
+            th.style.border = '1px solid #888';
+            th.style.backgroundColor = '#efeeeb';
+            trH.appendChild(th);
+          });
+          tbl.appendChild(trH);
+          state.history.forEach((h) => {
+            const tr = document.createElement('tr');
+            [`${h.label} (${h.time})`, String(h.n), h.mean, h.sd, h.cv].forEach((val) => {
+              const td = document.createElement('td');
+              td.textContent = val;
+              td.style.padding = '4px 8px';
+              td.style.border = '1px solid #888';
+              tr.appendChild(td);
+            });
+            tbl.appendChild(tr);
+          });
+          tempDiv.appendChild(tbl);
+          document.body.appendChild(tempDiv);
+          const range = document.createRange();
+          range.selectNodeContents(tbl);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          copiedViaSelection = document.execCommand('copy');
+          sel.removeAllRanges();
+          document.body.removeChild(tempDiv);
+        } catch (err) {}
+        if (!copiedViaSelection && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines.join('\n')).catch(() => {});
+        }
+        const lbl = el('lbl-copy-history');
+        lbl.textContent = t.copiedBtn;
+        setTimeout(() => {
+          lbl.textContent = i18n[state.lang].copyHistoryBtn;
+        }, 1400);
+      });
+
+      el('btn-clear-history').addEventListener('click', () => {
+        state.history = [];
+        savePrefs();
+        renderHistory();
+      });
+
+      el('btn-copy').addEventListener('click', () => {
+        const t = i18n[state.lang];
+        const sampleCode = el('sample-code-input').value.trim();
+        const shamsiDate = el('shamsi-date-input').value.trim();
+        const codeLine = sampleCode ? `${t.sampleCodeLabel} ${sampleCode}\n` : '';
+        const dateLine = shamsiDate ? `${t.dateLabel} ${shamsiDate}\n` : '';
+        const summary = `${codeLine}${dateLine}n = ${parseNumbers(el('numbers-input').value).length}\nMean: ${el('val-mean').textContent}\nSD: ${el('val-sd').textContent}\nCV%: ${el('val-cv').textContent}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).catch(() => {});
+        }
+        const lbl = el('lbl-copy-btn');
+        lbl.textContent = t.copiedBtn;
+        setTimeout(() => {
+          lbl.textContent = i18n[state.lang].copyBtn;
+        }, 1400);
+      });
+
+      const reportDialog = el('report-dialog');
+      function renderLabReport() {
+        const t = i18n[state.lang];
+        const nums = parseNumbers(el('numbers-input').value);
+        const nowStr = new Date().toLocaleTimeString(state.lang === 'fa' ? 'fa-IR' : 'en-US', {
+          hour: '2-digit', minute: '2-digit'
+        });
+        const sampleCode = el('sample-code-input').value.trim();
+        const shamsiDate = el('shamsi-date-input').value.trim();
+        const sampleLabel = el('history-label-input').value.trim();
+        const metaParts = [
+          sampleCode ? `${t.sampleCodeLabel} ${sampleCode}` : '',
+          sampleLabel,
+          shamsiDate ? `${t.dateLabel} ${shamsiDate}` : '',
+          nowStr
+        ].filter(Boolean);
+        el('report-meta').textContent = metaParts.join(' — ');
+
+        const freqHeaders = Array.from({ length: 13 }, (_, i) => `<th style="padding:4px 6px;border:1px solid #d5d2ca;font-family:monospace;">${i}</th>`).join('');
+        const freqCells = Array.from({ length: 13 }, (_, i) => `<td style="padding:4px 6px;border:1px solid #d5d2ca;font-family:monospace;">${el(`freq-${i}`).textContent}</td>`).join('');
+        const signLabel = state.lang === 'fa' ? 'مسئول آزمایشگاه / تاییدکننده:' : 'Laboratory Supervisor / Signature:';
+
+        el('report-preview-body').innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${t.thN}</div>
+              <div dir="ltr" class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">${nums.length}</div>
+            </div>
+            <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${t.meanTitle}</div>
+              <div dir="ltr" class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">${el('val-mean').textContent}</div>
+            </div>
+            <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${t.sdTitle}</div>
+              <div dir="ltr" class="font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">${el('val-sd').textContent}</div>
+            </div>
+            <div class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${t.cvTitle}</div>
+              <div dir="ltr" class="font-mono text-title-md text-light-primary dark:text-dark-primary font-semibold">${el('val-cv').textContent}</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${t.freqTitle}</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-center font-body text-body-sm">
+                <thead>
+                  <tr class="bg-light-surface-container dark:bg-dark-surface-container">
+                    <th style="padding:4px 8px;border:1px solid #d5d2ca;">${t.freqValue}</th>
+                    ${freqHeaders}
+                    <th style="padding:4px 8px;border:1px solid #d5d2ca;">${t.freqTotal}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th style="padding:4px 8px;border:1px solid #d5d2ca;">${t.freqCount}</th>
+                    ${freqCells}
+                    <td style="padding:4px 8px;border:1px solid #d5d2ca;font-family:monospace;font-weight:600;">${el('freq-total').textContent}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="pt-gutter-md flex items-center justify-between border-t border-dashed border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span>${signLabel}</span>
+            <span>________________________</span>
+          </div>
+        `;
+      }
+
+      el('btn-open-report').addEventListener('click', () => {
+        renderLabReport();
+        reportDialog.showModal();
+      });
+      el('btn-close-report').addEventListener('click', () => reportDialog.close());
+      el('btn-done-report').addEventListener('click', () => reportDialog.close());
+
+      el('btn-copy-report').addEventListener('click', () => {
+        const t = i18n[state.lang];
+        const body = el('report-preview-body');
+        let copied = false;
+        try {
+          const range = document.createRange();
+          range.selectNodeContents(body);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          copied = document.execCommand('copy');
+          sel.removeAllRanges();
+        } catch (err) {}
+        if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(body.innerText).catch(() => {});
+        }
+        const lbl = el('lbl-copy-report');
+        lbl.textContent = t.copiedBtn;
+        setTimeout(() => {
+          lbl.textContent = i18n[state.lang].copyReportBtn;
+        }, 1400);
+      });
+
+      const dialog = el('settings-dialog');
+      el('btn-open-settings').addEventListener('click', () => dialog.showModal());
+      el('btn-close-settings').addEventListener('click', () => dialog.close());
+      el('btn-done-settings').addEventListener('click', () => dialog.close());
+
+      el('btn-lang-fa').addEventListener('click', () => {
+        state.lang = 'fa';
+        savePrefs();
+        applyLanguage();
+      });
+
+      el('btn-lang-en').addEventListener('click', () => {
+        state.lang = 'en';
+        savePrefs();
+        applyLanguage();
+      });
+
+      el('toggle-sample-sd').addEventListener('click', () => {
+        state.isSample = !state.isSample;
+        savePrefs();
+        updateSwitchUI(el('toggle-sample-sd'), el('thumb-sample-sd'), state.isSample);
+        recalculate();
+      });
+
+      el('input-precision').addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (!Number.isNaN(val)) {
+          state.precision = Math.min(6, Math.max(0, val));
+          savePrefs();
+          recalculate();
+        }
+      });
+
+      el('toggle-dark-mode').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        savePrefs();
+        applyTheme();
+      });
+
+      let layoutEditMode = false;
+
+      function applyMetricLayout() {
+        const t = i18n[state.lang];
+        const grid = el('metrics-grid');
+        const cards = {
+          cv: el('card-cv'),
+          mean: el('card-mean'),
+          sd: el('card-sd')
+        };
+
+        state.layout.order.forEach((id) => {
+          const card = cards[id];
+          if (!card) return;
+          grid.appendChild(card);
+          card.classList.toggle('hidden', state.visibleCards && state.visibleCards[id] === false);
+
+          const span = state.layout.spans[id] === 2 ? 2 : 1;
+          card.classList.remove('sm:col-span-1', 'sm:col-span-2');
+          card.classList.add(span === 2 ? 'sm:col-span-2' : 'sm:col-span-1');
+
+          const spanBtn = card.querySelector(`[data-toggle-span="${id}"]`);
+          if (spanBtn) {
+            spanBtn.textContent = span === 2 ? t.fullWidth : t.halfWidth;
+          }
+
+          const h = state.layout.heights && state.layout.heights[id];
+          card.style.minHeight = h ? `${h}px` : '';
+
+          card.setAttribute('draggable', layoutEditMode ? 'true' : 'false');
+          const editBar = card.querySelector('.layout-edit-bar');
+          const resizeHandle = card.querySelector('.layout-resize-handle');
+          if (editBar) editBar.classList.toggle('hidden', !layoutEditMode);
+          if (resizeHandle) resizeHandle.classList.toggle('hidden', !layoutEditMode);
+          card.classList.toggle('ring-1', layoutEditMode);
+          card.classList.toggle('ring-light-primary', layoutEditMode);
+          card.classList.toggle('dark:ring-dark-primary', layoutEditMode);
+        });
+
+        el('lbl-edit-layout').textContent = layoutEditMode ? t.doneLayoutBtn : t.editLayoutBtn;
+        el('lbl-reset-layout').textContent = t.resetLayoutBtn;
+        el('btn-edit-layout').setAttribute('aria-pressed', String(layoutEditMode));
+        el('btn-reset-layout').classList.toggle('hidden', !layoutEditMode);
+      }
+
+      el('btn-edit-layout').addEventListener('click', () => {
+        layoutEditMode = !layoutEditMode;
+        applyMetricLayout();
+      });
+
+      el('btn-reset-layout').addEventListener('click', () => {
+        state.layout = JSON.parse(JSON.stringify(defaultLayout));
+        savePrefs();
+        applyMetricLayout();
+      });
+
+      el('metrics-grid').addEventListener('click', (e) => {
+        const moveBtn = e.target.closest('[data-move]');
+        if (moveBtn) {
+          const id = moveBtn.getAttribute('data-target');
+          const dir = moveBtn.getAttribute('data-move');
+          const idx = state.layout.order.indexOf(id);
+          if (idx !== -1) {
+            const swapIdx = dir === 'prev' ? idx - 1 : idx + 1;
+            if (swapIdx >= 0 && swapIdx < state.layout.order.length) {
+              const copy = [...state.layout.order];
+              [copy[idx], copy[swapIdx]] = [copy[swapIdx], copy[idx]];
+              state.layout.order = copy;
+              savePrefs();
+              applyMetricLayout();
+            }
+          }
+          return;
+        }
+
+        const spanBtn = e.target.closest('[data-toggle-span]');
+        if (spanBtn) {
+          const id = spanBtn.getAttribute('data-toggle-span');
+          state.layout.spans[id] = state.layout.spans[id] === 2 ? 1 : 2;
+          savePrefs();
+          applyMetricLayout();
+        }
+      });
+
+      let dragSrcId = null;
+      el('metrics-grid').addEventListener('dragstart', (e) => {
+        if (!layoutEditMode) return;
+        const card = e.target.closest('[data-metric-id]');
+        if (!card) return;
+        dragSrcId = card.getAttribute('data-metric-id');
+        e.dataTransfer.effectAllowed = 'move';
+        card.classList.add('opacity-60');
+      });
+
+      el('metrics-grid').addEventListener('dragend', (e) => {
+        const card = e.target.closest('[data-metric-id]');
+        if (card) card.classList.remove('opacity-60');
+        dragSrcId = null;
+      });
+
+      el('metrics-grid').addEventListener('dragover', (e) => {
+        if (!layoutEditMode || !dragSrcId) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+      });
+
+      el('metrics-grid').addEventListener('drop', (e) => {
+        if (!layoutEditMode || !dragSrcId) return;
+        e.preventDefault();
+        const targetCard = e.target.closest('[data-metric-id]');
+        if (!targetCard) return;
+        const targetId = targetCard.getAttribute('data-metric-id');
+        if (targetId && targetId !== dragSrcId) {
+          const fromIdx = state.layout.order.indexOf(dragSrcId);
+          const toIdx = state.layout.order.indexOf(targetId);
+          if (fromIdx !== -1 && toIdx !== -1) {
+            const copy = [...state.layout.order];
+            copy.splice(fromIdx, 1);
+            copy.splice(toIdx, 0, dragSrcId);
+            state.layout.order = copy;
+            savePrefs();
+            applyMetricLayout();
+          }
+        }
+      });
+
+      let resizingId = null;
+      let resizeStartY = 0;
+      let resizeStartH = 0;
+
+      el('metrics-grid').addEventListener('pointerdown', (e) => {
+        const handle = e.target.closest('[data-resize-card]');
+        if (!handle || !layoutEditMode) return;
+        e.preventDefault();
+        resizingId = handle.getAttribute('data-resize-card');
+        const card = el(`card-${resizingId}`);
+        resizeStartY = e.clientY;
+        resizeStartH = card.getBoundingClientRect().height;
+        handle.setPointerCapture(e.pointerId);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!resizingId) return;
+        const delta = e.clientY - resizeStartY;
+        const nextH = Math.max(130, Math.min(460, Math.round(resizeStartH + delta)));
+        state.layout.heights[resizingId] = nextH;
+        const card = el(`card-${resizingId}`);
+        if (card) card.style.minHeight = `${nextH}px`;
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (resizingId) {
+          savePrefs();
+          resizingId = null;
+        }
+      });
+
+      function applyFontScale() {
+        document.documentElement.setAttribute('data-font-scale', state.fontScale);
+        const activeCls = ['bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary', 'border-light-primary', 'dark:border-dark-primary'];
+        const idleCls = ['bg-light-surface-container-lowest', 'dark:bg-dark-surface-container-lowest', 'text-light-on-surface', 'dark:text-dark-on-surface', 'border-light-outline-variant', 'dark:border-dark-outline-variant'];
+        ['sm', 'md', 'lg'].forEach((sz) => {
+          const b = el(`btn-scale-${sz}`);
+          if (!b) return;
+          if (state.fontScale === sz) {
+            b.classList.add(...activeCls);
+            b.classList.remove(...idleCls);
+          } else {
+            b.classList.add(...idleCls);
+            b.classList.remove(...activeCls);
+          }
+        });
+      }
+
+      ['sm', 'md', 'lg'].forEach((sz) => {
+        el(`btn-scale-${sz}`).addEventListener('click', () => {
+          state.fontScale = sz;
+          savePrefs();
+          applyFontScale();
+        });
+      });
+
+      function syncVisibleCardSwitches() {
+        ['cv', 'mean', 'sd', 'freq'].forEach((id) => {
+          updateSwitchUI(el(`toggle-show-${id}`), el(`thumb-show-${id}`), state.visibleCards[id] !== false);
+        });
+      }
+
+      function applyFreqSettings() {
+        const freqSec = el('section-freq');
+        const histSec = el('section-history');
+        const lower = el('lower-sections');
+        if (freqSec) {
+          freqSec.classList.toggle('hidden', state.visibleCards.freq === false);
+        }
+        if (lower && freqSec && histSec) {
+          if (state.freqPosition === 'bottom') {
+            lower.appendChild(histSec);
+            lower.appendChild(freqSec);
+          } else {
+            lower.appendChild(freqSec);
+            lower.appendChild(histSec);
+          }
+        }
+        const activeCls = ['bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary', 'border-light-primary', 'dark:border-dark-primary'];
+        const idleCls = ['bg-light-surface-container-lowest', 'dark:bg-dark-surface-container-lowest', 'text-light-on-surface', 'dark:text-dark-on-surface', 'border-light-outline-variant', 'dark:border-dark-outline-variant'];
+        const topBtn = el('btn-freq-top');
+        const botBtn = el('btn-freq-bottom');
+        if (topBtn && botBtn) {
+          if (state.freqPosition === 'bottom') {
+            botBtn.classList.add(...activeCls);
+            botBtn.classList.remove(...idleCls);
+            topBtn.classList.add(...idleCls);
+            topBtn.classList.remove(...activeCls);
+          } else {
+            topBtn.classList.add(...activeCls);
+            topBtn.classList.remove(...idleCls);
+            botBtn.classList.add(...idleCls);
+            botBtn.classList.remove(...activeCls);
+          }
+        }
+      }
+
+      ['cv', 'mean', 'sd', 'freq'].forEach((id) => {
+        el(`toggle-show-${id}`).addEventListener('click', () => {
+          state.visibleCards[id] = !state.visibleCards[id];
+          savePrefs();
+          syncVisibleCardSwitches();
+          applyMetricLayout();
+          applyFreqSettings();
+        });
+      });
+
+      el('btn-freq-top').addEventListener('click', () => {
+        state.freqPosition = 'top';
+        savePrefs();
+        applyFreqSettings();
+      });
+
+      el('btn-freq-bottom').addEventListener('click', () => {
+        state.freqPosition = 'bottom';
+        savePrefs();
+        applyFreqSettings();
+      });
+
+      try {
+        const shamsiToday = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+          year: 'numeric', month: '2-digit', day: '2-digit'
+        }).format(new Date());
+        el('shamsi-date-input').value = normalizeDigits(shamsiToday);
+      } catch (e) {}
+
+      el('input-precision').value = state.precision;
+      applyTheme();
+      applyFontScale();
+      syncVisibleCardSwitches();
+      applyLanguage();
+      applyMetricLayout();
+      applyFreqSettings();
+    })();
+  </script>
+
+
+</body></html>
